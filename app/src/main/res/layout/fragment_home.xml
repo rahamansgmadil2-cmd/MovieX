@@ -4,21 +4,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/home_root"
     android:layout_width="match_parent"
-
     android:layout_height="match_parent"
+    android:background="#0A0A0F"
     tools:context=".ui.home.HomeFragment">
 
+    <!-- Loading Shimmer State -->
     <FrameLayout
         android:id="@+id/home_loading"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="#0A0A0F"
         android:visibility="gone"
         tools:visibility="visible">
 
         <ProgressBar
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_gravity="center"
+            android:indeterminateTint="#FFFFFF"
             android:visibility="gone"
             tools:visibility="gone" />
 
@@ -29,39 +32,37 @@
             android:layout_gravity="center"
             android:orientation="vertical"
             app:shimmer_auto_start="true"
-            app:shimmer_base_alpha="0.2"
+            app:shimmer_base_alpha="0.35"
             app:shimmer_duration="@integer/loading_time"
-            app:shimmer_highlight_alpha="0.3">
+            app:shimmer_highlight_alpha="0.65">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- Cinematic Hero Shimmer -->
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="500dp"
-                    android:alpha="0.25"
-                    android:background="@color/grayShimmer" />
+                    android:layout_height="520dp"
+                    android:background="#16161F" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/result_padding"
-                    android:layout_marginTop="@dimen/result_padding"
-
+                    android:layout_marginTop="20dp"
                     android:layout_marginEnd="@dimen/result_padding"
                     android:orientation="vertical">
 
                     <include layout="@layout/loading_list" />
-
                     <include layout="@layout/loading_list" />
-
                     <include layout="@layout/loading_list" />
                 </LinearLayout>
             </LinearLayout>
         </com.facebook.shimmer.ShimmerFrameLayout>
 
+        <!-- Hidden TV Header Holder (Kept for ViewBinding compatibility) -->
         <LinearLayout
             android:id="@+id/home_api_holder"
             android:layout_width="wrap_content"
@@ -120,7 +121,6 @@
 
             <ImageView
                 android:id="@+id/home_switch_account"
-
                 android:layout_width="50dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
@@ -132,106 +132,149 @@
         </LinearLayout>
     </FrameLayout>
 
+    <!-- Polished Error State -->
     <LinearLayout
         android:id="@+id/home_loading_error"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:gravity="center"
         android:orientation="vertical"
+        android:padding="32dp"
         android:visibility="gone"
         tools:visibility="gone">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_reload_connectionerror"
             style="@style/WhiteButton"
-
             android:layout_width="wrap_content"
-
+            android:layout_height="48dp"
             android:layout_gravity="center"
-            android:layout_margin="5dp"
-            android:minWidth="200dp"
+            android:layout_margin="6dp"
+            android:minWidth="220dp"
             android:text="@string/reload_error"
+            app:cornerRadius="24dp"
             app:icon="@drawable/ic_baseline_autorenew_24" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_reload_connection_open_in_browser"
             style="@style/BlackButton"
-
             android:layout_width="wrap_content"
-
+            android:layout_height="48dp"
             android:layout_gravity="center"
-            android:layout_margin="5dp"
-            android:minWidth="200dp"
+            android:layout_margin="6dp"
+            android:minWidth="220dp"
             android:text="@string/result_open_in_browser"
-            app:icon="@drawable/ic_baseline_public_24" />
+            app:backgroundTint="#1A1A24"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_baseline_public_24"
+            app:strokeColor="#2A2A38"
+            app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_reload_connection_go_to_downloads"
             style="@style/BlackButton"
-
             android:layout_width="wrap_content"
-
+            android:layout_height="48dp"
             android:layout_gravity="center"
-            android:layout_margin="5dp"
-            android:minWidth="200dp"
+            android:layout_margin="6dp"
+            android:minWidth="220dp"
             android:text="@string/go_to_downloads"
-            app:icon="@drawable/netflix_download" />
+            app:backgroundTint="#1A1A24"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/netflix_download"
+            app:strokeColor="#2A2A38"
+            app:strokeWidth="1dp" />
 
         <TextView
             android:id="@+id/result_error_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_margin="5dp"
+            android:layout_marginTop="14dp"
             android:gravity="center"
-            android:textColor="?attr/textColor" />
+            android:lineSpacingExtra="4dp"
+            android:textColor="#9A9AA8"
+            android:textSize="14sp" />
     </LinearLayout>
 
+    <!-- Main Edge-to-Edge Movie Feed -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/home_master_recycler"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:descendantFocusability="afterDescendants"
         android:nextFocusLeft="@id/nav_rail_view"
+        android:overScrollMode="never"
+        android:paddingBottom="96dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/homepage_parent"
         tools:visibility="gone" />
 
     <TextClock
-            android:id="@+id/home_clock"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone" />
+        android:id="@+id/home_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 
+    <!-- Sleek Frosted-Glass Source Picker Pill -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/home_api_fab"
         style="@style/ExtendedFloatingActionButton"
+        android:layout_width="wrap_content"
+        android:layout_height="46dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="20dp"
+        android:letterSpacing="0.03"
         android:text="@string/home_source"
-        android:textColor="?attr/textColor"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
         android:visibility="gone"
+        app:backgroundTint="#E6161622"
+        app:cornerRadius="23dp"
+        app:elevation="8dp"
         app:icon="@drawable/ic_baseline_filter_list_24"
+        app:iconSize="18dp"
+        app:iconTint="#FFFFFF"
+        app:strokeColor="#33FFFFFF"
+        app:strokeWidth="1dp"
         tools:ignore="ContentDescription"
         tools:visibility="visible" />
 
+    <!-- Sleek Frosted-Glass Random Play Pill -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/home_random"
         style="@style/ExtendedFloatingActionButton"
+        android:layout_width="wrap_content"
+        android:layout_height="46dp"
         android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="20dp"
+        android:letterSpacing="0.03"
         android:text="@string/home_random"
-        android:textColor="?attr/textColor"
+        android:textAllCaps="false"
+        android:textColor="#0A0A0F"
+        android:textSize="13sp"
         android:visibility="gone"
+        app:backgroundTint="#FFFFFF"
+        app:cornerRadius="23dp"
+        app:elevation="8dp"
         app:icon="@drawable/ic_baseline_play_arrow_24"
+        app:iconSize="20dp"
+        app:iconTint="#0A0A0F"
         tools:ignore="ContentDescription"
         tools:visibility="visible" />
 
-    <!-- Placeholder for TV layout random button - always hidden on phone -->
+    <!-- Placeholders for TV layout buttons -->
     <ImageView
         android:id="@+id/home_random_button_tv"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
 
-    <!-- Placeholder for TV layout settings button - always hidden on phone -->
     <ImageView
         android:id="@+id/home_preview_settings_button"
         android:layout_width="0dp"
